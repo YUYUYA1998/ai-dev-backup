@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+backup.config.json
+.backup-state/
+.secrets/
+*.key
+*.pem
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "host_label": "my-workstation",
+  "state_dir": "./.backup-state",
+  "restic": {
+    "enabled": true,
+    "restic_bin": "restic",
+    "repository": "E:/Backups/ai-dev-restic",
+    "secondary_repository": "",
+    "password_file": "./.secrets/restic.key",
+    "cache_dir": "./.backup-state/restic-cache",
+    "tag": "ai-dev-backup",
+    "gfs": {
+      "keep_daily": 7,
+      "keep_weekly": 4,
+      "keep_monthly": 12
+    },
+    "check_read_data_subset": "5%",
+    "exclude_name_fragments": [
+      ".env",
+      ".key",
+      ".pem",
+      "id_rsa",
+      "id_ed25519",
+      "credentials",
+      "secret"
+    ],
+    "datasets": [
+      {
+        "name": "important-docs",
+        "paths": [
+          "D:/Documents/Work",
+          "D:/Documents/Finance"
+        ],
+        "archive_group": ""
+      },
+      {
+        "name": "local-backups",
+        "paths": [
+          "D:/Backups"
+        ],
+        "archive_group": "local_backups"
+      }
+    ]
+  },
+  "git_sync": {
+    "enabled": true,
+    "allowlist_url_prefixes": [
+      "https://github.com/YOUR_GITHUB_USER/"
+    ],
+    "repos": [
+      {
+        "name": "my-app",
+        "path": "D:/Projects/my-app",
+        "remote_url": "https://github.com/YOUR_GITHUB_USER/my-app.git",
+        "local_branch": "main",
+        "remote_branch": "main",
+        "desensitized_manifest": ""
+      }
+    ]
+  },
+  "archive_expiry": {
+    "enabled": true,
+    "max_days": 30,
+    "auto_prune_verified_cold": false,
+    "max_cold_receipt_age_hours": 48,
+    "scan_roots": [
+      {
+        "group": "local_backups",
+        "path": "D:/Backups"
+      }
+    ],
+    "protected_prefixes": [
+      "D:/Backups/pinned-keep"
+    ]
+  }
+}
